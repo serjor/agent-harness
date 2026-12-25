@@ -1,0 +1,31 @@
+# Copy to agent-harness.yml at the project root. Keep only the overrides you need.
+# Unless specified otherwise, null means discover from the project. Paths are relative to the project root.
+# These are workflow preferences. They do not grant permissions.
+version: 1
+project:
+  read_first: []         # Additional paths, e.g. [docs/index.md, docs/security.md]
+  plans: null            # e.g. "Approved proposal for features and large changes. Archive when verified."
+  design: null           # e.g. "Start from the canvas and update it after visual changes."
+  security: null         # Additional boundary rules or a path to the project's threat model
+  tracker: null          # e.g. "Repository issues" or "docs/bugs.md"
+  file_findings: true    # File unrelated bugs separately
+checks:
+  # Commands or procedures. {base} is the actual comparison ref for this check.
+  focused: null          # Tests affected by the current edit
+  change: null           # Final checks for a standalone change
+  quick: null            # Per sweep fix, e.g. "make quick BASE={base}"
+  full: null             # Integrated sweep, e.g. "make verify BASE={base}"
+  after_sync: null       # Additional checks after updating the integration base
+  platforms: []          # e.g. ["Mobile UI changes require the tablet emulator"]
+delivery:
+  base: null             # Default branch or agreed baseline
+  mode: review           # review = commit, push once and open a review. local = workspace only
+  change_branch: "change/{slug}"
+sweep:
+  labels: [bug, flaky-test, test-infra, toolchain] # Match any. Adapt to tracker vocabulary.
+  priority: [high, medium, low]                    # Highest first, unlabelled last
+  close_verified: true  # Comment with evidence and close already fixed reports
+  integration_branch: "sweep/{date}" # YYYY-MM-DD. null = separate reviews against base
+  fix_branch: "bug-{ids}-{slug}"     # Short safe IDs and slug
+  stack: true           # Otherwise wait for prerequisites to land
+  exclusive: []         # e.g. ["tablet emulator", "shared test database"]

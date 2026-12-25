@@ -1,0 +1,19 @@
+# Personal preferences in agent-harness.local.yml. Keep this file out of Git.
+# Include only your overrides. Explicit null resets a runner choice or disables a threshold.
+version: 1
+execution:
+  # Optional role selections. Use exact IDs supported by your runner.
+  # null harness = current harness. null model = its normal model selection.
+  change:      {harness: null, model: null}  # Standalone change
+  coordinator: {harness: null, model: null}  # Sweep orchestration
+  triage:      {harness: null, model: null}  # Read-only initial pass
+  fix:         {harness: null, model: null}  # Repairs and per-item verification
+  findings:    {harness: null, model: null}  # Unrelated bug investigation
+  integration: {harness: null, model: null}  # Combined checks and base sync
+sweep:
+  delegate: true        # Isolated workers if supported and permitted
+  workers: 2            # Maximum concurrent fix workers
+  # Percent used. null disables an individual threshold.
+  pause_window_pct: 50
+  stop_week_pct: 85
+  stop_context_pct: 40
